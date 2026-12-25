@@ -3,237 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Вслух — языковая школа для тех, кто хочет не просто знать слова, а говорить, слушать и понимать. Курсы иностранных языков и занятия с репетиторами.">
-  <meta name="theme-color" content="#153a3d">
+  <meta name="description" content="Вслух — языковая школа для тех, кто хочет научиться говорить и понимать иностранную речь. Курсы языков и занятия с репетиторами.">
+  <meta name="theme-color" content="#0d6efd">
   <title>Вслух — языковая школа</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
         crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="css/style.css">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#main-content">Перейти к содержанию</a>
 
   <header class="site-header">
-    <nav class="navbar navbar-expand-lg" aria-label="Основная навигация">
+    <nav class="navbar navbar-expand-lg bg-white border-bottom" aria-label="Основная навигация">
       <div class="container">
-        <a class="brand navbar-brand" href="#top" aria-label="Вслух — на главную">
-          <img class="brand__mark" src="img/logo.svg" alt="" width="48" height="48">
-          <span class="brand__text">
-            <span class="brand__name">вслух<span class="brand__dot">.</span></span>
-            <span class="brand__tagline">школа языков</span>
-          </span>
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#top">
+          <img src="img/logo.svg" alt="" width="40" height="40">
+          <span>Вслух</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link" href="#about">О школе</a></li>
-            <li class="nav-item"><a class="nav-link" href="#approach">Как учимся</a></li>
-            <li class="nav-item"><a class="nav-link" href="#benefits">Почему это работает</a></li>
-            <li class="nav-item nav-cta-wrap"><a class="btn btn-voice nav-cta" href="#approach">С чего начать <span aria-hidden="true">→</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="#benefits">Преимущества</a></li>
+            <li class="nav-item"><a class="nav-link" href="#languages">Языки</a></li>
           </ul>
         </div>
       </div>
     </nav>
   </header>
 
-  <div id="notifications" class="notification-area" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="notifications" class="container mt-2" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <main id="main-content" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="row align-items-center gy-5 gx-lg-5">
-          <div class="col-lg-7 col-xxl-7">
-            <p class="hero-kicker"><span class="hero-kicker__line" aria-hidden="true"></span>Языки, которые звучат уверенно</p>
-            <h1 class="hero-title" id="hero-title">Язык начинается<br>не с правил.<br><em>Он начинается вслух.</em></h1>
-            <p class="hero-lead">«Вслух» — языковая школа для тех, кто хочет не просто накопить слова, а научиться говорить, слушать и понимать. Без обещаний заговорить за неделю — зато с живой практикой на каждом занятии.</p>
-            <div class="hero-actions">
-              <a class="btn btn-voice btn-lg" href="#approach">Как проходят занятия <span aria-hidden="true">→</span></a>
-              <a class="hero-link" href="#about">Познакомиться со школой</a>
+    <section class="bg-primary-subtle py-5">
+      <div class="container py-lg-3">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h1 class="display-5 fw-bold mb-3">Учим иностранные языки без страха ошибок</h1>
+            <p class="lead mb-4">«Вслух» — языковая школа для тех, кто хочет не просто знать слова, а уметь говорить, слушать и понимать. Занимайтесь в группе на курсе или с преподавателем один на один.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-primary btn-lg" href="#about">Подробнее о школе</a>
+              <a class="btn btn-outline-primary btn-lg" href="#benefits">Почему мы</a>
             </div>
           </div>
-          <div class="col-lg-5 col-xxl-5">
-            <figure class="phrase-board">
-              <div class="phrase-stack">
-                <p class="phrase-card phrase-card--en" lang="en">
-                  <span class="phrase-card__lang">English</span>
-                  <span class="phrase-card__text">Say it out loud.</span>
-                  <span class="phrase-card__translation" lang="ru">Скажи это вслух.</span>
-                </p>
-                <p class="phrase-card phrase-card--es" lang="es">
-                  <span class="phrase-card__lang">Español</span>
-                  <span class="phrase-card__text">Habla sin miedo.</span>
-                  <span class="phrase-card__translation" lang="ru">Говори без страха.</span>
-                </p>
-                <p class="phrase-card phrase-card--fr" lang="fr">
-                  <span class="phrase-card__lang">Français</span>
-                  <span class="phrase-card__text">On essaye&nbsp;?</span>
-                  <span class="phrase-card__translation" lang="ru">Попробуем?</span>
-                </p>
-              </div>
-              <figcaption class="phrase-board__caption"><span class="phrase-board__dot" aria-hidden="true"></span>Фразы, с которых начинается разговор</figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="hero-languages">
-          <p class="hero-languages__label">Можно учить</p>
-          <ul class="languages-list" aria-label="Языки в программе школы">
-            <li>английский</li>
-            <li>испанский</li>
-            <li>французский</li>
-            <li>немецкий</li>
-            <li>итальянский</li>
-            <li>японский</li>
-            <li>китайский</li>
-            <li>русский как иностранный</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="row gx-lg-5 gy-4">
-          <div class="col-lg-4">
-            <p class="section-label"><span class="section-label__number">01</span> О школе</p>
-            <h2 class="section-title" id="about-title">Место, где можно <em>переспросить.</em></h2>
-          </div>
-          <div class="col-lg-7 offset-lg-1">
-            <p class="about-lead">«Вслух» — школа иностранных языков для тех, кому язык нужен в жизни: в поездке и за рабочим столом, в разговоре с новыми людьми и в собственных планах.</p>
-            <div class="row g-4 about-details">
-              <div class="col-md-6">
-                <p>Здесь не гонятся за идеальным произношением с первого раза. Сначала важно решиться сказать — пусть медленно и с ошибками. Потом речь становится точнее и свободнее.</p>
-              </div>
-              <div class="col-md-6">
-                <p>Можно прийти с нуля или продолжить после долгой паузы. Курс даёт систему, преподаватель помогает разобраться в трудных местах, а разговорная практика превращает знание в навык.</p>
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body p-4">
+                <h2 class="h5 card-title mb-3">С чего начинается разговор</h2>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item px-0"><strong lang="en">Hello!</strong> — Привет!</li>
+                  <li class="list-group-item px-0"><strong lang="es">¡Buenos días!</strong> — Доброе утро!</li>
+                  <li class="list-group-item px-0"><strong lang="fr">On essaye&nbsp;?</strong> — Попробуем?</li>
+                </ul>
               </div>
             </div>
-            <p class="about-signature">Говорить. Слушать. <span>Понимать.</span></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="approach section" id="approach" aria-labelledby="approach-title">
+    <section id="about" class="py-5">
       <div class="container">
-        <div class="row align-items-end gy-4 gx-lg-5">
+        <div class="row g-4">
           <div class="col-lg-8">
-            <p class="section-label section-label--light"><span class="section-label__number">02</span> Как мы учимся</p>
-            <h2 class="section-title section-title--light" id="approach-title">Не «выучить язык».<br><em>Начать им пользоваться.</em></h2>
+            <h2 class="fw-bold mb-3">О школе «Вслух»</h2>
+            <p>Мы помогаем учить иностранные языки для повседневной жизни: поездок, общения, работы и учёбы. Здесь не требуют идеального произношения с первого занятия — сначала важно решиться сказать.</p>
+            <p class="mb-0">На курсах темы разбираются по порядку: от простых фраз к диалогам на бытовые темы. На занятиях с репетитором больше внимания уделяется вопросам конкретного ученика. Подходящий формат каждый выбирает сам.</p>
           </div>
           <div class="col-lg-4">
-            <p class="approach-intro">Обучение во «Вслух» держится на трёх простых принципах. Они работают и в группе, и на занятиях с преподавателем один на один.</p>
+            <div class="card bg-light border-0 h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Что важно на занятии</h3>
+                <p class="card-text">Сначала понять задачу, затем разобраться с трудными местами и обязательно попробовать применить новое в речи.</p>
+                <p class="card-text mb-0">Говорить. Слушать. Понимать.</p>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="row g-0 approach-steps">
-          <article class="col-lg-4 approach-step">
-            <p class="approach-step__number" aria-hidden="true">01</p>
-            <h3>Сначала — зачем</h3>
-            <p>Вспоминаем задачу: объясниться в путешествии, подготовиться к экзамену, вернуть язык перед переездом. Цель помогает выбрать маршрут и не распыляться.</p>
-          </article>
-          <article class="col-lg-4 approach-step">
-            <p class="approach-step__number" aria-hidden="true">02</p>
-            <h3>Говорим с первого занятия</h3>
-            <p>Новая тема сразу идёт в речь: вопрос и ответ, короткий диалог, рассказ о себе. Ошибка — не провал, а подсказка, что повторить.</p>
-          </article>
-          <article class="col-lg-4 approach-step">
-            <p class="approach-step__number" aria-hidden="true">03</p>
-            <h3>Возвращаемся к важному</h3>
-            <p>Не повторяем всё подряд, а тренируем то, что пока даётся труднее. Так растёт уверенность и появляется заметный прогресс.</p>
-          </article>
         </div>
       </div>
     </section>
 
-    <section class="benefits section" id="benefits" aria-labelledby="benefits-title">
+    <section id="benefits" class="bg-light py-5">
       <div class="container">
-        <div class="row align-items-end gy-4 gx-lg-5">
-          <div class="col-lg-8">
-            <p class="section-label"><span class="section-label__number">03</span> Почему это работает</p>
-            <h2 class="section-title" id="benefits-title">Учиться вслух проще, <em>когда есть опора.</em></h2>
+        <h2 class="fw-bold mb-2">Почему учиться у нас удобно</h2>
+        <p class="text-body-secondary mb-4">Четыре причины, по которым язык перестаёт быть просто школьным предметом.</p>
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Меньше страха ошибок</h3>
+                <p class="card-text mb-0">Ошибаться здесь не стыдно. Если не хватает слова, можно переспросить или сказать проще — и продолжить разговор.</p>
+              </div>
+            </div>
           </div>
-          <div class="col-lg-4">
-            <p class="benefits-intro">Четыре причины, почему иностранный язык перестаёт быть школьным предметом и становится вашим инструментом.</p>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Живые ситуации</h3>
+                <p class="card-text mb-0">Разбираем то, что встречается за пределами учебника: меню, объявления, письма, разговор у стойки регистрации.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Два формата обучения</h3>
+                <p class="card-text mb-0">Курс даёт систему и общую цель, а репетитор — внимание к конкретной задаче. Выбирайте то, что нужно вам сейчас.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Язык как взгляд на мир</h3>
+                <p class="card-text mb-0">Через фразы, интонации и привычные выражения открывается повседневная жизнь других стран. Язык помогает видеть мир шире.</p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="row g-4 benefits-grid">
-          <article class="col-12 col-sm-6 col-lg-3">
-            <div class="benefit-item">
-              <span class="benefit-item__number" aria-hidden="true">01</span>
-              <h3>Меньше страха</h3>
-              <p>Говорить, пока не хватает слов, здесь не стыдно. Можно переспросить, показать жестом, сказать «я не знаю, как это» — и продолжить разговор.</p>
+      </div>
+    </section>
+
+    <section id="languages" class="py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <h2 class="fw-bold mb-2">Какие языки можно учить</h2>
+            <p class="text-body-secondary mb-0">В школе представлены курсы и преподаватели по восьми направлениям. Начать можно с любого уровня — от начального до продвинутого.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+              <span class="badge text-bg-light border fs-6 fw-normal p-2">Английский</span>
+              <span class="badge text-bg-light border fs-6 fw-normal p-2">Испанский</span>
+              <span class="badge text-bg-light border fs-6 fw-normal p-2">Французский</span>
+              <span class="badge text-bg-light border fs-6 fw-normal p-2">Немецкий</span>
+              <span class="badge text-bg-light border fs-6 fw-normal p-2">Итальянский</span>
+              <span class="badge text-bg-light border fs-6 fw-normal p-2">Японский</span>
+              <span class="badge text-bg-light border fs-6 fw-normal p-2">Китайский</span>
+              <span class="badge text-bg-light border fs-6 fw-normal p-2">Русский как иностранный</span>
             </div>
-          </article>
-          <article class="col-12 col-sm-6 col-lg-3">
-            <div class="benefit-item">
-              <span class="benefit-item__number" aria-hidden="true">02</span>
-              <h3>Живые ситуации</h3>
-              <p>Разбираем то, что встречается за пределами учебника: меню, объявления, письма коллегам, разговор у стойки регистрации.</p>
-            </div>
-          </article>
-          <article class="col-12 col-sm-6 col-lg-3">
-            <div class="benefit-item">
-              <span class="benefit-item__number" aria-hidden="true">03</span>
-              <h3>Свой маршрут</h3>
-              <p>Курс даёт систему и общую цель, репетитор — внимание к конкретной задаче. Выбирайте формат, который нужен вам сейчас.</p>
-            </div>
-          </article>
-          <article class="col-12 col-sm-6 col-lg-3">
-            <div class="benefit-item">
-              <span class="benefit-item__number" aria-hidden="true">04</span>
-              <h3>Язык как взгляд</h3>
-              <p>Через фразы, интонации и привычные выражения открывается чужая повседневность. Язык становится способом видеть мир шире.</p>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="bg-dark text-white py-4 mt-2">
     <div class="container">
-      <div class="row gy-4 gy-lg-0">
-        <div class="col-lg-4 col-xl-4">
-          <a class="brand brand--footer" href="#top" aria-label="Вслух — наверх">
-            <img class="brand__mark" src="img/logo.svg" alt="" width="48" height="48">
-            <span class="brand__text">
-              <span class="brand__name">вслух<span class="brand__dot">.</span></span>
-              <span class="brand__tagline">школа языков</span>
-            </span>
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="d-inline-flex align-items-center gap-2 text-white text-decoration-none fw-bold fs-4 mb-2" href="#top">
+            <img src="img/logo.svg" alt="" width="36" height="36">
+            <span>Вслух</span>
           </a>
-          <p class="footer-note">Говорим, слушаем и понимаем. Начните с фразы, которая нужна именно вам.</p>
+          <p class="text-white-50 mb-0">Учебный проект языковой школы. Говорим, слушаем и понимаем.</p>
         </div>
-        <nav class="col-6 col-lg-2" aria-label="Разделы сайта">
-          <h2 class="footer-heading">На сайте</h2>
-          <ul class="footer-list">
-            <li><a href="#about">О школе</a></li>
-            <li><a href="#approach">Как учимся</a></li>
-            <li><a href="#benefits">Преимущества</a></li>
-            <li><a href="#top">Наверх</a></li>
-          </ul>
-        </nav>
-        <div class="col-6 col-lg-3">
-          <h2 class="footer-heading">Полезно учащимся</h2>
-          <ul class="footer-list">
-            <li><a href="https://forvo.com/" target="_blank" rel="noopener noreferrer">Forvo <span aria-hidden="true">↗</span></a> — слова вживую</li>
-            <li><a href="https://context.reverso.net/" target="_blank" rel="noopener noreferrer">Reverso Context <span aria-hidden="true">↗</span></a> — фразы в контексте</li>
-            <li><a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge Dictionary <span aria-hidden="true">↗</span></a> — английский</li>
+        <div class="col-sm-6 col-lg-4">
+          <h2 class="h6 text-uppercase mb-3">Полезные ссылки</h2>
+          <ul class="list-unstyled d-grid gap-2 mb-0">
+            <li><a class="link-light" href="https://forvo.com/" target="_blank" rel="noopener noreferrer">Forvo — произношение слов</a></li>
+            <li><a class="link-light" href="https://context.reverso.net/" target="_blank" rel="noopener noreferrer">Reverso Context — примеры фраз</a></li>
+            <li><a class="link-light" href="https://dictionary.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge Dictionary — английский</a></li>
+            <li><a class="link-light" href="#about">О школе</a></li>
           </ul>
         </div>
-        <div class="col-lg-3">
-          <h2 class="footer-heading">Связаться</h2>
-          <p class="footer-contact"><a href="mailto:hello@vsluh.example">hello@vsluh.example</a></p>
-          <p class="footer-hours">По будням, 10:00–19:00<br>Отвечаем на вопросы о курсах и занятиях.</p>
+        <div class="col-sm-6 col-lg-3">
+          <h2 class="h6 text-uppercase mb-3">Контакты</h2>
+          <p class="mb-2"><a class="link-light" href="mailto:hello@vsluh.example">hello@vsluh.example</a></p>
+          <p class="text-white-50 mb-0">По будням с 10:00 до 19:00</p>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2026 «Вслух» · Учебный проект</p>
-        <p>Контакты и оформление демонстрационные.</p>
-      </div>
+      <hr class="border-secondary my-4">
+      <p class="small text-white-50 mb-0">© 2026 «Вслух». Учебный проект, контакты и оформление демонстрационные.</p>
     </div>
   </footer>
 

@@ -1,7 +1,4 @@
 node_modules/
 *.log
-.eslintcache
 .DS_Store
 Thumbs.db
-test-results/
-playwright-report/
