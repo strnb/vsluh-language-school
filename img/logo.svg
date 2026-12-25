@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Логотип Вслух">
-  <rect width="64" height="64" rx="14" fill="#0d6efd"/>
-  <path d="M14 15h36a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H31L19 51V42h-5a5 5 0 0 1-5-5V20a5 5 0 0 1 5-5z" fill="#fff"/>
-  <circle cx="22" cy="28" r="3" fill="#0d6efd"/>
-  <circle cx="32" cy="28" r="3" fill="#0d6efd"/>
-  <circle cx="42" cy="28" r="3" fill="#0d6efd"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Логотип Вслух: голос и звуковая волна">
+  <rect width="64" height="64" rx="17" fill="#b44729"/>
+  <circle cx="16.5" cy="32" r="4.2" fill="#fff5e2"/>
+  <path d="M26 23.5c4.6 4.8 4.6 12.2 0 17" fill="none" stroke="#fff5e2" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M35.5 17.5c8.8 8.2 8.8 20.8 0 29" fill="none" stroke="#fff5e2" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M45 11.5c13 11.5 13 29.5 0 41" fill="none" stroke="#e4b45e" stroke-width="4.5" stroke-linecap="round"/>
 </svg>
