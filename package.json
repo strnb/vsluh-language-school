@@ -1,0 +1,20 @@
+{
+  "name": "vsluh-language-school",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Учебный сайт языковой школы «Вслух»: статический фронтенд без сборщика.",
+  "scripts": {
+    "serve": "python -m http.server 5500 --bind 127.0.0.1",
+    "test": "node --test",
+    "lint:js": "eslint js tests",
+    "lint:html": "htmlhint *.html",
+    "lint": "npm run lint:js && npm run lint:html"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "htmlhint": "^1.9.2"
+  }
+}
