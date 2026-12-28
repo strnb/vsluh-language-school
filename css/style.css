@@ -24,8 +24,16 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   background-color: var(--paper);
   color: var(--ink);
+}
+
+/* подвал уходит в самый низ, даже если страница короткая */
+main {
+  flex: 1 0 auto;
 }
 
 .site-header {
