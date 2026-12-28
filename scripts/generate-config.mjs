@@ -1,4 +1,4 @@
-// делаю js/config.js из .env, чтобы ключ не лежать в гите
+// делаю js/config.js из .env или переменных окружения, чтобы ключ не лежал в гите
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -64,7 +64,7 @@ try {
   ].join('\n');
 
   writeFileSync(resolve(root, 'js', 'config.js'), output, 'utf8');
-  console.log('js/config.js создан из .env.');
+  console.log('js/config.js создан.');
 } catch (error) {
   fail(error.message);
 }
