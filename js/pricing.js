@@ -14,25 +14,29 @@ const HOLIDAYS = new Set([
 const LOCAL_DATE_TIME = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?)?$/;
 const CLOCK_TIME = /^(\d{1,2}):(\d{2})(?::\d{2})?$/;
 
+// добавляю ноль в начало, чтобы получилось 05 вместо 5
 function pad(value) {
   return String(value).padStart(2, '0');
 }
 
+// собираю дату в виде ГГГГ-ММ-ДД
 function isoFromParts(year, month, day) {
   return `${String(year).padStart(4, '0')}-${pad(month)}-${pad(day)}`;
 }
 
+// проверяю, что такая дата вообще есть в календаре, 30 февраля не пройдёт
 function isValidDateParts(year, month, day) {
   if (month < 1 || month > 12 || day < 1) {
     return false;
   }
-  // Чистая календарная проверка: полночь UTC не смещается локальным часовым поясом.
+  // проверяю через UTC, чтобы часовой пояс не сдвигал дату
   const check = new Date(Date.UTC(year, month - 1, day));
   return check.getUTCFullYear() === year
     && check.getUTCMonth() === month - 1
     && check.getUTCDate() === day;
 }
 
+// это должно быть число не меньше min, а если надо — ещё и целое
 function assertFiniteNumber(value, label, { min = 0, integer = false } = {}) {
   if (typeof value !== 'number' || !Number.isFinite(value) || value < min || (integer && !Number.isInteger(value))) {
     const kind = integer ? 'целым числом' : 'числом';
@@ -41,6 +45,7 @@ function assertFiniteNumber(value, label, { min = 0, integer = false } = {}) {
   return value;
 }
 
+// разбираю дату из апи как локальную, без всяких часовых поясов
 export function parseLocalDateTime(value) {
   if (typeof value !== 'string') {
     throw new TypeError('Дата и время должны быть строкой вида ГГГГ-ММ-ДД или ГГГГ-ММ-ДДTЧЧ:ММ.');
@@ -65,6 +70,7 @@ export function parseLocalDateTime(value) {
   return { year, month, day, hour, minute, hasTime };
 }
 
+// превращаю дату в строку ГГГГ-ММ-ДД
 export function toIsoDate(date) {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
     throw new TypeError('Ожидается корректный объект Date.');
@@ -72,20 +78,24 @@ export function toIsoDate(date) {
   return isoFromParts(date.getFullYear(), date.getMonth() + 1, date.getDate());
 }
 
+// превращаю строку в Date, ставлю полдень, чтобы день не съехал
 export function parseIsoDate(value) {
   const { year, month, day } = parseLocalDateTime(value);
   return new Date(year, month - 1, day, 12, 0, 0, 0);
 }
 
+// сегодняшняя дата строкой
 export function getTodayIso(now = new Date()) {
   return toIsoDate(now);
 }
 
+// показываю дату как ДД.ММ.ГГГГ
 export function formatDate(value) {
   const { year, month, day } = parseLocalDateTime(value);
   return `${pad(day)}.${pad(month)}.${String(year).padStart(4, '0')}`;
 }
 
+// перевожу время в минуты от начала дня
 function clockMinutes(value) {
   if (typeof value !== 'string') {
     throw new TypeError('Время должно быть строкой вида ЧЧ:ММ.');
@@ -106,11 +116,13 @@ function clockMinutes(value) {
   return hour * 60 + minute;
 }
 
+// показываю время как ЧЧ:ММ
 export function formatTime(value) {
   const total = clockMinutes(value);
   return `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
 }
 
+// вывожу цену с рублями, например 10 780 ₽
 export function formatPrice(amount) {
   assertFiniteNumber(amount, 'Стоимость');
   return new Intl.NumberFormat('ru-RU', {
@@ -121,6 +133,7 @@ export function formatPrice(amount) {
   }).format(amount);
 }
 
+// считаю конец занятия, даже если оно уходит за полночь
 export function getLessonEndTime(startTime, hours) {
   const start = clockMinutes(startTime);
   assertFiniteNumber(hours, 'Продолжительность занятия', { min: Number.EPSILON });
@@ -131,6 +144,7 @@ export function getLessonEndTime(startTime, hours) {
   };
 }
 
+// последнее занятие курса: старт плюс (недели − 1) × 7 дней
 export function getLastLessonDate(startDateTime, totalLength) {
   const { year, month, day } = parseLocalDateTime(startDateTime);
   assertFiniteNumber(totalLength, 'Продолжительность курса', { min: 1, integer: true });
@@ -139,6 +153,7 @@ export function getLastLessonDate(startDateTime, totalLength) {
   return toIsoDate(date);
 }
 
+// беру год, месяц и день из Date или из строки
 function dateParts(value) {
   if (value instanceof Date) {
     if (Number.isNaN(value.getTime())) {
@@ -149,6 +164,7 @@ function dateParts(value) {
   return parseLocalDateTime(value);
 }
 
+// прибавляю месяцы, а если такого дня в месяце нет — беру последний
 export function addCalendarMonth(value, months = 1) {
   if (!Number.isInteger(months)) {
     throw new RangeError('Количество месяцев должно быть целым числом.');
@@ -161,6 +177,7 @@ export function addCalendarMonth(value, months = 1) {
   return isoFromParts(targetYear, targetMonth, Math.min(day, lastDay));
 }
 
+// смотрю, это праздник, выходной или обычный день
 export function getDayKind(value) {
   const { year, month, day } = parseLocalDateTime(value);
   if (HOLIDAYS.has(`${pad(month)}-${pad(day)}`)) {
@@ -170,6 +187,7 @@ export function getDayKind(value) {
   return weekday === 0 || weekday === 6 ? 'weekend' : 'weekday';
 }
 
+// собираю пять галочек, всё что не отмечено — false
 function readOptions(options = {}) {
   if (!options || typeof options !== 'object' || Array.isArray(options)) {
     throw new TypeError('Дополнительные опции должны быть объектом.');
@@ -183,6 +201,7 @@ function readOptions(options = {}) {
   }));
 }
 
+// проверяю, какие условия сработали: ранняя запись, группа от 5 человек или интенсив от 5 часов
 export function getApplicableCourseRules(course, startDateTime, students, registrationDate = new Date()) {
   if (!course || typeof course !== 'object') {
     throw new TypeError('Не передан курс для расчёта.');
@@ -201,6 +220,7 @@ export function getApplicableCourseRules(course, startDateTime, students, regist
   };
 }
 
+// считаю цену курса: сначала база, потом проценты и доплаты, округляю в самом конце
 export function calculateCoursePrice(course, selection, registrationDate = new Date()) {
   if (!course || typeof course !== 'object' || !selection || typeof selection !== 'object') {
     throw new TypeError('Для расчёта нужны данные курса и выбранные параметры.');
@@ -258,6 +278,7 @@ export function calculateCoursePrice(course, selection, registrationDate = new D
   };
 }
 
+// цена репетитора: ставка × часы × количество учеников
 export function calculateTutorPrice(tutor, duration, students) {
   if (!tutor || typeof tutor !== 'object') {
     throw new TypeError('Не передан репетитор для расчёта.');

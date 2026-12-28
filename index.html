@@ -28,6 +28,8 @@
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
           <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#courses">Курсы</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tutors">Репетиторы</a></li>
             <li class="nav-item"><a class="nav-link" href="#about">О школе</a></li>
             <li class="nav-item"><a class="nav-link" href="#lessons">Занятия</a></li>
             <li class="nav-item"><a class="nav-link" href="#benefits">Преимущества</a></li>
@@ -47,8 +49,8 @@
             <h1 class="display-5 fw-bold mb-3">Языковая школа «Вслух»</h1>
             <p class="lead mb-4">Учим иностранным языкам для повседневной жизни. Начать можно с нуля или вернуться к языку после перерыва — главное, не бояться делать первые шаги.</p>
             <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2">
-              <a class="btn btn-primary btn-lg" href="#about">О школе</a>
-              <a class="btn btn-outline-primary btn-lg" href="#benefits">Наши преимущества</a>
+              <a class="btn btn-primary btn-lg" href="#courses">Посмотреть курсы</a>
+              <a class="btn btn-outline-primary btn-lg" href="#about">О школе</a>
             </div>
           </div>
           <div class="col-lg-4">
@@ -63,7 +65,147 @@
       </div>
     </section>
 
-    <section id="about" class="py-5 border-top">
+    <section id="courses" class="py-5 section-soft" aria-labelledby="courses-title">
+      <div class="container">
+        <h2 class="fw-bold mb-2" id="courses-title">Курсы языковой школы</h2>
+        <p class="mb-4">Выберите курс, чтобы посмотреть подробное описание и стоимость обучения.</p>
+
+        <div id="coursesLoading" class="d-flex align-items-center gap-2 text-body-secondary py-3" role="status">
+          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          <span>Загружаем курсы…</span>
+        </div>
+
+        <div id="coursesError" class="alert alert-danger" role="alert" hidden>
+          <p id="coursesErrorMessage" class="mb-2"></p>
+          <button id="coursesRetry" type="button" class="btn btn-sm btn-outline-danger">Попробовать снова</button>
+        </div>
+
+        <div id="coursesContent" hidden>
+          <form id="coursesFilters" class="row g-3 align-items-end mb-3" role="search" aria-label="Поиск курсов" novalidate>
+            <div class="col-12 col-md-7 col-lg-8">
+              <label for="coursesQuery" class="form-label">Название курса</label>
+              <input id="coursesQuery" name="query" type="search" class="form-control" placeholder="Например, English или Spanish" autocomplete="off">
+            </div>
+            <div class="col-12 col-md-5 col-lg-4">
+              <label for="coursesLevel" class="form-label">Уровень</label>
+              <select id="coursesLevel" name="level" class="form-select">
+                <option value="">Все уровни</option>
+                <option value="Beginner">Начальный</option>
+                <option value="Intermediate">Средний</option>
+                <option value="Advanced">Продвинутый</option>
+              </select>
+            </div>
+          </form>
+
+          <p id="coursesCount" class="small text-body-secondary mb-2" aria-live="polite"></p>
+
+          <div id="coursesList" class="list-group courses-list" aria-label="Список курсов"></div>
+
+          <div id="coursesEmpty" class="border rounded p-4 text-center" hidden>
+            <p id="coursesEmptyMessage" class="mb-3"></p>
+            <button id="coursesReset" type="button" class="btn btn-sm btn-outline-primary">Сбросить фильтры</button>
+          </div>
+
+          <nav id="coursesPagination" class="mt-3" aria-label="Страницы списка курсов" hidden></nav>
+
+          <div id="courseDetails" class="card mt-4" hidden>
+            <div class="card-body">
+              <p class="small text-body-secondary mb-1">Выбранный курс</p>
+              <h3 id="courseDetailsTitle" class="h5 card-title"></h3>
+              <p id="courseDetailsDescription" class="card-text"></p>
+              <dl class="row small mb-0">
+                <dt class="col-sm-4 col-lg-2">Преподаватель</dt>
+                <dd id="courseDetailsTeacher" class="col-sm-8 col-lg-10"></dd>
+                <dt class="col-sm-4 col-lg-2">Уровень</dt>
+                <dd id="courseDetailsLevel" class="col-sm-8 col-lg-10"></dd>
+                <dt class="col-sm-4 col-lg-2">Длительность</dt>
+                <dd id="courseDetailsDuration" class="col-sm-8 col-lg-10"></dd>
+                <dt class="col-sm-4 col-lg-2">Нагрузка</dt>
+                <dd id="courseDetailsWorkload" class="col-sm-8 col-lg-10"></dd>
+                <dt class="col-sm-4 col-lg-2">Стоимость</dt>
+                <dd id="courseDetailsRate" class="col-sm-8 col-lg-10"></dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tutors" class="py-5 border-bottom" aria-labelledby="tutors-title">
+      <div class="container">
+        <h2 class="fw-bold mb-2" id="tutors-title">Репетиторы</h2>
+        <p class="mb-4">Найдите преподавателя по языку, уровню и опыту работы. При выборе курса язык репетиторов подбирается автоматически — фильтр всегда можно изменить вручную.</p>
+
+        <div id="tutorsLoading" class="d-flex align-items-center gap-2 text-body-secondary py-3" role="status">
+          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          <span>Загружаем репетиторов…</span>
+        </div>
+
+        <div id="tutorsError" class="alert alert-danger" role="alert" hidden>
+          <p id="tutorsErrorMessage" class="mb-2"></p>
+          <button id="tutorsRetry" type="button" class="btn btn-sm btn-outline-danger">Попробовать снова</button>
+        </div>
+
+        <div id="tutorsContent" hidden>
+          <form id="tutorsFilters" class="row g-3 align-items-end mb-3" role="search" aria-label="Поиск репетиторов" novalidate>
+            <div class="col-12 col-md-4">
+              <label for="tutorsLanguage" class="form-label">Предлагаемый язык</label>
+              <select id="tutorsLanguage" name="language" class="form-select">
+                <option value="">Все языки</option>
+                <option value="English">Английский</option>
+                <option value="Spanish">Испанский</option>
+                <option value="Italian">Итальянский</option>
+                <option value="Chinese">Китайский</option>
+                <option value="German">Немецкий</option>
+                <option value="Russian">Русский</option>
+                <option value="French">Французский</option>
+                <option value="Japanese">Японский</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-4">
+              <label for="tutorsLevel" class="form-label">Уровень языка</label>
+              <select id="tutorsLevel" name="level" class="form-select">
+                <option value="">Все уровни</option>
+                <option value="Beginner">Начальный</option>
+                <option value="Intermediate">Средний</option>
+                <option value="Advanced">Продвинутый</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-4">
+              <label for="tutorsExperience" class="form-label">Опыт работы, не менее (лет)</label>
+              <input id="tutorsExperience" name="minExperience" type="number" class="form-control" min="0" step="1" inputmode="numeric" placeholder="Любой" aria-describedby="tutorsExperienceError">
+              <div id="tutorsExperienceError" class="invalid-feedback">Введите целое число лет — 0 или больше.</div>
+            </div>
+          </form>
+
+          <p id="tutorsCount" class="small text-body-secondary mb-2" aria-live="polite"></p>
+
+          <div id="tutorsTableWrap" class="table-responsive" role="region" aria-label="Таблица репетиторов" tabindex="0">
+            <table class="table table-hover table-sm align-middle tutors-table mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Имя репетитора</th>
+                  <th scope="col">Уровень языка</th>
+                  <th scope="col">Языки, на которых говорит</th>
+                  <th scope="col">Опыт (лет)</th>
+                  <th scope="col">Почасовая ставка</th>
+                  <th scope="col">Фото профиля</th>
+                  <th scope="col">Выбор</th>
+                </tr>
+              </thead>
+              <tbody id="tutorsBody"></tbody>
+            </table>
+          </div>
+
+          <div id="tutorsEmpty" class="border rounded p-4 text-center" hidden>
+            <p id="tutorsEmptyMessage" class="mb-3"></p>
+            <button id="tutorsReset" type="button" class="btn btn-sm btn-outline-primary">Сбросить фильтры</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-5">
       <div class="container">
         <div class="row g-4">
           <div class="col-lg-4">
@@ -142,21 +284,12 @@
 
   <footer class="site-footer py-5">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-5">
+      <div class="row justify-content-between g-4">
+        <div class="col-lg-6">
           <p class="fs-4 fw-bold mb-2">Вслух</p>
           <p class="footer-muted mb-0">Учебный проект языковой школы. Говорим, слушаем и понимаем.</p>
         </div>
         <div class="col-sm-6 col-lg-4">
-          <h2 class="h6 mb-3">Полезные ссылки</h2>
-          <ul class="list-unstyled d-grid gap-2 mb-0">
-            <li><a class="link-light" href="https://forvo.com/" target="_blank" rel="noopener noreferrer">Forvo — произношение слов</a></li>
-            <li><a class="link-light" href="https://context.reverso.net/" target="_blank" rel="noopener noreferrer">Reverso Context — примеры фраз</a></li>
-            <li><a class="link-light" href="https://dictionary.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge Dictionary — английский язык</a></li>
-            <li><a class="link-light" href="#about">О школе</a></li>
-          </ul>
-        </div>
-        <div class="col-sm-6 col-lg-3">
           <h2 class="h6 mb-3">Контакты</h2>
           <p class="mb-2"><a class="link-light" href="mailto:hello@vsluh.example">hello@vsluh.example</a></p>
           <p class="footer-muted mb-0">По будням с 10:00 до 19:00</p>

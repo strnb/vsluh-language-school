@@ -1,5 +1,6 @@
 import { API_BASE_URL, API_KEY } from './config.js';
 
+// ошибка при запросе к API, храню статус и текст для пользователя
 export class ApiError extends Error {
   constructor(message, { status = 0, details = null } = {}) {
     super(message);
@@ -9,6 +10,7 @@ export class ApiError extends Error {
   }
 }
 
+// вытаскиваю текст ошибки из ответа сервера
 function serverMessage(data) {
   if (typeof data === 'string') {
     return data.trim();
@@ -24,6 +26,7 @@ function serverMessage(data) {
   return '';
 }
 
+// смотрю на код ответа и выбираю, что показать пользователю
 function httpErrorMessage(status, data) {
   if ([400, 409, 422].includes(status)) {
     const message = serverMessage(data);
@@ -47,6 +50,7 @@ function httpErrorMessage(status, data) {
   return `Не удалось выполнить запрос (код ${status}). Попробуйте ещё раз.`;
 }
 
+// id должен быть положительным целым, иначе запрос не делаю
 function requireId(id) {
   if (!Number.isInteger(id) || id <= 0) {
     throw new RangeError('Идентификатор должен быть положительным целым числом.');
@@ -106,32 +110,41 @@ export async function request(path, { method = 'GET', body, signal } = {}) {
   return data;
 }
 
+// получаю все курсы
 export const getCourses = ({ signal } = {}) => request('courses', { signal });
 
+// получаю всех репетиторов
 export const getTutors = ({ signal } = {}) => request('tutors', { signal });
 
+// получаю заявки, потом пригодятся в личном кабинете
 export const getOrders = ({ signal } = {}) => request('orders', { signal });
 
+// получаю один курс по id
 export async function getCourse(id, { signal } = {}) {
   return request(`courses/${requireId(id)}`, { signal });
 }
 
+// получаю одного репетитора по id
 export async function getTutor(id, { signal } = {}) {
   return request(`tutors/${requireId(id)}`, { signal });
 }
 
+// получаю одну заявку по id
 export async function getOrder(id, { signal } = {}) {
   return request(`orders/${requireId(id)}`, { signal });
 }
 
+// создаю новую заявку
 export async function createOrder(payload, { signal } = {}) {
   return request('orders', { method: 'POST', body: payload, signal });
 }
 
+// сохраняю изменения в заявке
 export async function updateOrder(id, payload, { signal } = {}) {
   return request(`orders/${requireId(id)}`, { method: 'PUT', body: payload, signal });
 }
 
+// удаляю заявку
 export async function deleteOrder(id, { signal } = {}) {
   return request(`orders/${requireId(id)}`, { method: 'DELETE', signal });
 }

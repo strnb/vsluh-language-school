@@ -13,6 +13,14 @@
 
   --bs-link-color: #92361f;
   --bs-link-hover-color: #6f2816;
+  --bs-body-color: #153a3d;
+  --bs-body-color-rgb: 21, 58, 61;
+  --bs-body-bg: #f6f0e4;
+  --bs-border-color: #decfba;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -75,6 +83,77 @@ body {
   --bs-btn-active-color: var(--cream);
   --bs-btn-active-bg: var(--accent-dark);
   --bs-btn-active-border-color: var(--accent-dark);
+}
+
+/* Каталог курсов: таблица, выбор строки и пагинация в той же палитре. */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.25rem rgba(180, 71, 41, 0.16);
+}
+
+.courses-list {
+  --bs-list-group-color: var(--ink);
+  --bs-list-group-bg: var(--paper-light);
+  --bs-list-group-border-color: var(--line);
+  --bs-list-group-action-color: var(--ink);
+  --bs-list-group-action-hover-color: var(--ink);
+  --bs-list-group-action-hover-bg: rgba(180, 71, 41, 0.06);
+  --bs-list-group-action-active-color: var(--ink);
+  --bs-list-group-action-active-bg: rgba(180, 71, 41, 0.14);
+}
+
+.courses-list .course-item.is-selected {
+  background-color: rgba(180, 71, 41, 0.14);
+}
+
+.courses-list .course-item:focus-visible {
+  outline: 3px solid var(--accent-dark);
+  outline-offset: -3px;
+}
+
+.pagination {
+  --bs-pagination-bg: var(--paper-light);
+  --bs-pagination-color: var(--accent-dark);
+  --bs-pagination-border-color: var(--line);
+  --bs-pagination-hover-color: var(--ink);
+  --bs-pagination-hover-bg: var(--paper);
+  --bs-pagination-hover-border-color: var(--line);
+  --bs-pagination-focus-color: var(--ink);
+  --bs-pagination-focus-bg: var(--paper);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(180, 71, 41, 0.2);
+  --bs-pagination-active-color: var(--cream);
+  --bs-pagination-active-bg: var(--accent);
+  --bs-pagination-active-border-color: var(--accent);
+  --bs-pagination-disabled-color: var(--ink-soft);
+  --bs-pagination-disabled-bg: transparent;
+  --bs-pagination-disabled-border-color: var(--line);
+}
+
+/* Репетиторы: таблица и выбранная строка в той же палитре. */
+.tutors-table {
+  min-width: 820px;
+  --bs-table-bg: var(--paper-light);
+  --bs-table-color: var(--ink);
+  --bs-table-border-color: var(--line);
+  --bs-table-hover-color: var(--ink);
+  --bs-table-hover-bg: rgba(180, 71, 41, 0.06);
+}
+
+.tutors-table thead th {
+  color: var(--ink-soft);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tutors-table .tutor-row.is-selected > * {
+  background-color: #f2dfcd;
+}
+
+.tutor-photo {
+  display: block;
+  width: 44px;
+  height: 44px;
 }
 
 .site-footer {
