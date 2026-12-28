@@ -242,7 +242,7 @@ function fillTimeOptions(selectedTime = '') {
 // обновляю readonly-продолжительность курса и дату последнего занятия
 function updateCourseDuration() {
   const weeks = state.course?.total_length;
-  if (weeks == null) {
+  if (weeks === null || weeks === undefined) {
     els.courseDuration.value = '—';
     return;
   }
@@ -350,7 +350,7 @@ function updatePrice() {
 }
 
 // заполняю форму заявки на курс
-function fillCourseForm(options) {
+function fillCourseForm() {
   const order = state.order;
   const original = state.mode === 'edit' && order
     ? { date_start: order.date_start, time_start: order.time_start }
@@ -366,7 +366,7 @@ function fillCourseForm(options) {
 
   fillDateOptions(original ? normalizeDate(original.date_start) : '');
   fillTimeOptions(original ? normalizeTime(original.time_start) : '');
-  els.students.value = state.mode === 'edit' && order.persons != null ? String(order.persons) : '1';
+  els.students.value = state.mode === 'edit' && order.persons !== null && order.persons !== undefined ? String(order.persons) : '1';
 
   els.supplementary.checked = Boolean(order?.supplementary);
   els.personalized.checked = Boolean(order?.personalized);
@@ -391,8 +391,8 @@ function fillTutorForm() {
     els.tutorDate.removeAttribute('min');
     els.tutorDate.value = normalizeDate(order?.date_start);
     els.tutorTime.value = normalizeTime(order?.time_start);
-    els.tutorHours.value = order?.duration != null ? String(order.duration) : '';
-    els.tutorPersons.value = order?.persons != null ? String(order.persons) : '';
+    els.tutorHours.value = order?.duration !== null && order?.duration !== undefined ? String(order.duration) : '';
+    els.tutorPersons.value = order?.persons !== null && order?.persons !== undefined ? String(order.persons) : '';
   } else {
     els.tutorDate.setAttribute('min', getTodayIso());
     els.tutorDate.value = '';
@@ -436,7 +436,7 @@ export function openOrderForm(options = {}) {
   if (kind === 'tutor') {
     fillTutorForm();
   } else {
-    fillCourseForm(options);
+    fillCourseForm();
   }
 
   if (!state.modal) {
@@ -605,10 +605,10 @@ async function handleSubmit(event) {
   try {
     saved = mode === 'edit' ? await updateOrder(order.id, built.payload) : await createOrder(built.payload);
   } catch (error) {
-    showNotification(
-      error?.message || (mode === 'edit' ? 'Не удалось сохранить изменения. Попробуйте ещё раз.' : 'Не удалось отправить заявку. Попробуйте ещё раз.'),
-      'danger',
-    );
+    const message = error?.message || (mode === 'edit' ? 'Не удалось сохранить изменения. Попробуйте ещё раз.' : 'Не удалось отправить заявку. Попробуйте ещё раз.');
+    els.error.textContent = message;
+    els.error.hidden = false;
+    showNotification(message, 'danger');
     return;
   } finally {
     state.busy = false;

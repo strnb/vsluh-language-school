@@ -123,8 +123,8 @@ function createCourseItem(course) {
   const details = [
     levelName(course.level),
     course.teacher || 'Преподаватель не указан',
-    `${course.total_length != null ? course.total_length : '—'} нед.`,
-    `${course.week_length != null ? course.week_length : '—'} ч в неделю`,
+    `${Number.isFinite(course.total_length) ? course.total_length : '—'} нед.`,
+    `${Number.isFinite(course.week_length) ? course.week_length : '—'} ч в неделю`,
   ];
   const meta = document.createElement('span');
   meta.className = 'd-block small text-body-secondary mt-1 course-meta';
@@ -145,8 +145,8 @@ function renderCourseDetails() {
   els.detailsDescription.textContent = course.description || 'Описание курса не указано.';
   els.detailsTeacher.textContent = course.teacher || 'Не указан';
   els.detailsLevel.textContent = levelName(course.level);
-  els.detailsDuration.textContent = course.total_length != null ? `${course.total_length} нед.` : 'Не указана';
-  els.detailsWorkload.textContent = course.week_length != null ? `${course.week_length} ч в неделю` : 'Не указана';
+  els.detailsDuration.textContent = Number.isFinite(course.total_length) ? `${course.total_length} нед.` : 'Не указана';
+  els.detailsWorkload.textContent = Number.isFinite(course.week_length) ? `${course.week_length} ч в неделю` : 'Не указана';
   els.detailsRate.textContent = pricePerHour(course.course_fee_per_hour);
   els.details.hidden = false;
 }
