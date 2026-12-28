@@ -125,6 +125,9 @@
                 <dt class="col-sm-4 col-lg-2">Стоимость</dt>
                 <dd id="courseDetailsRate" class="col-sm-8 col-lg-10"></dd>
               </dl>
+              <div class="mt-3 pt-3 border-top">
+                <button id="courseApply" type="button" class="btn btn-primary">Оформить заявку</button>
+              </div>
             </div>
           </div>
         </div>
@@ -200,6 +203,10 @@
           <div id="tutorsEmpty" class="border rounded p-4 text-center" hidden>
             <p id="tutorsEmptyMessage" class="mb-3"></p>
             <button id="tutorsReset" type="button" class="btn btn-sm btn-outline-primary">Сбросить фильтры</button>
+          </div>
+
+          <div class="mt-3">
+            <button id="tutorApply" type="button" class="btn btn-primary" disabled>Оформить заявку</button>
           </div>
         </div>
       </div>
@@ -299,6 +306,133 @@
       <p class="footer-muted small mb-0">© 2026 «Вслух». Учебный проект, контакты и оформление демонстрационные.</p>
     </div>
   </footer>
+
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="orderModalTitle">Оформление заявки</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <form id="orderForm" novalidate>
+          <div class="modal-body">
+            <div id="orderFormError" class="alert alert-danger" role="alert" hidden></div>
+
+            <div id="courseOrderFields">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="orderCourseName" class="form-label">Название курса</label>
+                  <input id="orderCourseName" type="text" class="form-control" readonly>
+                </div>
+                <div class="col-md-6">
+                  <label for="orderCourseTeacher" class="form-label">Преподаватель</label>
+                  <input id="orderCourseTeacher" type="text" class="form-control" readonly>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="orderDate" class="form-label">Дата начала курса</label>
+                  <select id="orderDate" class="form-select"></select>
+                </div>
+                <div class="col-md-6">
+                  <label for="orderTime" class="form-label">Время занятия</label>
+                  <select id="orderTime" class="form-select" disabled>
+                    <option value="">Сначала выберите дату</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-8">
+                  <label for="orderCourseDuration" class="form-label">Продолжительность курса</label>
+                  <input id="orderCourseDuration" type="text" class="form-control" readonly value="—">
+                </div>
+                <div class="col-md-4">
+                  <label for="orderStudents" class="form-label">Студентов в группе</label>
+                  <input id="orderStudents" type="number" class="form-control" min="1" max="20" step="1" inputmode="numeric" value="1">
+                </div>
+              </div>
+
+              <div id="orderRules" class="d-flex flex-wrap gap-2 mt-2" hidden></div>
+              <p class="small text-body-secondary mt-2 mb-0">Ранняя запись, группа от 5 человек и интенсив от 5 часов в неделю учитываются автоматически.</p>
+
+              <fieldset class="mt-4">
+                <legend class="fs-6 fw-semibold mb-2">Дополнительные опции</legend>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="extraSupplementary">
+                  <label class="form-check-label" for="extraSupplementary">Дополнительные учебные материалы <span class="text-body-secondary">— 2 000 ₽ за каждого студента</span></label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="extraPersonalized">
+                  <label class="form-check-label" for="extraPersonalized">Индивидуальные занятия <span class="text-body-secondary">— 1 500 ₽ за каждую неделю курса</span></label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="extraExcursions">
+                  <label class="form-check-label" for="extraExcursions">Культурные экскурсии <span class="text-body-secondary">— +25% к стоимости</span></label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="extraAssessment">
+                  <label class="form-check-label" for="extraAssessment">Оценка уровня владения языком <span class="text-body-secondary">— 300 ₽</span></label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="extraInteractive">
+                  <label class="form-check-label" for="extraInteractive">Доступ к интерактивной онлайн-платформе <span class="text-body-secondary">— +50% к стоимости</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div id="tutorOrderFields" hidden>
+              <div class="row g-3 mb-3">
+                <div class="col-md-7">
+                  <label for="orderTutorName" class="form-label">Репетитор</label>
+                  <input id="orderTutorName" type="text" class="form-control" readonly>
+                </div>
+                <div class="col-md-5">
+                  <label for="orderTutorRate" class="form-label">Ставка за час</label>
+                  <input id="orderTutorRate" type="text" class="form-control" readonly>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="orderTutorDate" class="form-label">Дата занятия</label>
+                  <input id="orderTutorDate" type="date" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label for="orderTutorTime" class="form-label">Время занятия</label>
+                  <input id="orderTutorTime" type="time" class="form-control" step="60">
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="orderTutorHours" class="form-label">Продолжительность, часов</label>
+                  <input id="orderTutorHours" type="number" class="form-control" min="1" max="40" step="1" inputmode="numeric" value="1">
+                </div>
+                <div class="col-md-6">
+                  <label for="orderTutorPersons" class="form-label">Количество учеников</label>
+                  <input id="orderTutorPersons" type="number" class="form-control" min="1" max="20" step="1" inputmode="numeric" value="1">
+                </div>
+              </div>
+            </div>
+
+            <div class="border rounded p-3 mt-4 bg-white">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span id="orderPriceLabel" class="fw-semibold">Стоимость</span>
+                <span id="orderPrice" class="fs-4 fw-bold" aria-live="polite">—</span>
+              </div>
+              <p id="orderPriceHint" class="small text-body-secondary mb-0 mt-1"></p>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
+            <button type="submit" id="orderSubmit" class="btn btn-primary">Отправить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
           integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"

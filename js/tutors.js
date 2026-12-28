@@ -1,5 +1,6 @@
 import { getTutors } from './api.js';
 import { formatPrice } from './pricing.js';
+import { openOrderForm } from './order-form.js';
 
 const LEVEL_NAMES = {
   Beginner: 'Начальный',
@@ -34,6 +35,7 @@ const els = {
   empty: document.getElementById('tutorsEmpty'),
   emptyMessage: document.getElementById('tutorsEmptyMessage'),
   reset: document.getElementById('tutorsReset'),
+  apply: document.getElementById('tutorApply'),
 };
 
 const state = {
@@ -163,12 +165,25 @@ function createTutorRow(tutor) {
   return row;
 }
 
+// возвращаю выбранного репетитора, а если выбранного нет — null
+function getSelectedTutor() {
+  return state.tutors.find((tutor) => tutor.id === state.selectedId) || null;
+}
+
+// кнопку заявки включаю, только когда реально кто-то выбран
+function updateApplyButton() {
+  if (els.apply) {
+    els.apply.disabled = !getSelectedTutor();
+  }
+}
+
 // показываю репетиторов по фильтрам или пишу, что никого не нашлось
 function renderTutors() {
   const filtered = getFilteredTutors();
   if (state.selectedId !== null && !filtered.some((tutor) => tutor.id === state.selectedId)) {
     state.selectedId = null;
   }
+  updateApplyButton();
 
   const hasFilters = Boolean(state.language || state.level || state.minExperience !== null);
   els.count.textContent = hasFilters
@@ -245,6 +260,7 @@ function selectTutor(id) {
     button.setAttribute('aria-pressed', selected ? 'true' : 'false');
     button.setAttribute('aria-label', `${buttonText(selected)} — ${button.dataset.tutorName}`);
   });
+  updateApplyButton();
 }
 
 // вызывается при выборе курса, пустая строка значит все языки
@@ -295,6 +311,13 @@ if (els.body && els.loading) {
   els.experienceInput.addEventListener('input', updateFilters);
   els.retry.addEventListener('click', loadTutors);
   els.reset.addEventListener('click', resetFilters);
+
+  els.apply.addEventListener('click', () => {
+    const tutor = getSelectedTutor();
+    if (tutor) {
+      openOrderForm({ kind: 'tutor', tutor });
+    }
+  });
 
   els.body.addEventListener('click', (event) => {
     const button = event.target.closest('.tutor-select');

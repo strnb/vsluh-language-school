@@ -1,6 +1,8 @@
 import { getCourses } from './api.js';
 import { formatPrice } from './pricing.js';
 import { setTutorLanguage } from './tutors.js';
+import { openOrderForm } from './order-form.js';
+import { renderPagination } from './ui.js';
 
 const PAGE_SIZE = 5;
 const LEVEL_NAMES = {
@@ -70,6 +72,7 @@ const els = {
   detailsDuration: document.getElementById('courseDetailsDuration'),
   detailsWorkload: document.getElementById('courseDetailsWorkload'),
   detailsRate: document.getElementById('courseDetailsRate'),
+  apply: document.getElementById('courseApply'),
 };
 
 const state = {
@@ -148,55 +151,6 @@ function renderCourseDetails() {
   els.details.hidden = false;
 }
 
-// рисую пагинацию, если страниц больше одной
-function renderPagination(totalPages) {
-  els.pagination.replaceChildren();
-  if (totalPages <= 1) {
-    els.pagination.hidden = true;
-    return;
-  }
-
-  els.pagination.hidden = false;
-  const list = document.createElement('ul');
-  list.className = 'pagination mb-0';
-
-  // делаю одну кнопку для страницы
-  const addPage = (label, page, { active = false, disabled = false, ariaLabel = '' } = {}) => {
-    const item = document.createElement('li');
-    item.className = 'page-item';
-    if (active) {
-      item.classList.add('active');
-    }
-    if (disabled) {
-      item.classList.add('disabled');
-    }
-
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'page-link';
-    button.textContent = label;
-    button.disabled = disabled;
-    if (ariaLabel) {
-      button.setAttribute('aria-label', ariaLabel);
-    }
-    if (active) {
-      button.setAttribute('aria-current', 'page');
-    }
-    if (!active && !disabled) {
-      button.dataset.page = String(page);
-    }
-    item.append(button);
-    list.append(item);
-  };
-
-  addPage('Назад', state.page - 1, { disabled: state.page === 1, ariaLabel: 'Предыдущая страница' });
-  for (let page = 1; page <= totalPages; page += 1) {
-    addPage(String(page), page, { active: page === state.page, ariaLabel: `Страница ${page}` });
-  }
-  addPage('Вперёд', state.page + 1, { disabled: state.page === totalPages, ariaLabel: 'Следующая страница' });
-  els.pagination.append(list);
-}
-
 // показываю курсы с учётом фильтров и страницы
 function renderCourses() {
   const filtered = getFilteredCourses();
@@ -221,7 +175,7 @@ function renderCourses() {
       ? 'Список курсов пока пуст.'
       : 'По вашему запросу ничего не нашлось. Измените название или уровень.';
     els.reset.hidden = state.courses.length === 0;
-    renderPagination(0);
+    renderPagination(els.pagination, 0, state.page);
     renderCourseDetails();
     return;
   }
@@ -231,8 +185,13 @@ function renderCourses() {
   els.list.replaceChildren(...visibleCourses.map(createCourseItem));
   els.list.hidden = false;
   els.empty.hidden = true;
-  renderPagination(totalPages);
+  renderPagination(els.pagination, totalPages, state.page);
   renderCourseDetails();
+}
+
+// возвращаю выбранный курс или null, если ничего не выбрано
+function getSelectedCourse() {
+  return state.courses.find((course) => course.id === state.selectedId) || null;
 }
 
 // читаю фильтры и возвращаюсь на первую страницу
@@ -310,6 +269,13 @@ if (els.list && els.loading) {
   els.levelSelect.addEventListener('change', updateFilters);
   els.reset.addEventListener('click', resetFilters);
   els.retry.addEventListener('click', loadCourses);
+
+  els.apply.addEventListener('click', () => {
+    const course = getSelectedCourse();
+    if (course) {
+      openOrderForm({ kind: 'course', course });
+    }
+  });
 
   els.list.addEventListener('click', (event) => {
     const item = event.target.closest('.course-item');
