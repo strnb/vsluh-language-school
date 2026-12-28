@@ -156,6 +156,21 @@ body {
   height: 44px;
 }
 
+/* Заявки в личном кабинете: таблица в той же палитре. */
+.orders-table {
+  --bs-table-bg: var(--paper-light);
+  --bs-table-color: var(--ink);
+  --bs-table-border-color: var(--line);
+  --bs-table-hover-color: var(--ink);
+  --bs-table-hover-bg: rgba(180, 71, 41, 0.06);
+}
+
+.orders-table thead th {
+  color: var(--ink-soft);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .site-footer {
   background-color: var(--ink);
   color: var(--cream);
