@@ -6,7 +6,6 @@
   "description": "Учебный сайт языковой школы «Вслух»: HTML, Bootstrap и JavaScript без сборщика.",
   "scripts": {
     "config": "node scripts/generate-config.mjs",
-    "serve": "python -m http.server 5500 --bind 127.0.0.1",
-    "test": "node --test"
+    "serve": "python -m http.server 5500 --bind 127.0.0.1"
   }
 }
